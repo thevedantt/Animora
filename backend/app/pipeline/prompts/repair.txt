@@ -1,0 +1,4 @@
+REVISION. Rewrite ONLY these beats: {beat_ids}. Return only those beats, in the same schema (narration and slots).
+Keep their cue ids, timing and facts unless an issue says otherwise. Keep the slots that are fine as they are.
+Issues to fix:
+{issues}

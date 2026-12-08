@@ -1,0 +1,19 @@
+Write a short vertical explainer video as JSON for the "{template_name}" template. {template_description}
+
+Reply with only the JSON, in this shape:
+{example}
+
+Rules:
+- {min_scenes} to {max_scenes} scenes; {order}.
+- "narration" is what the voice says, in {language_name}. The voice speaks about {words_per_second} words per second, so a 60 second video is about 140 words in all. Sentences of 5 to 14 words, talking to "you".
+- "slots" are the words on screen. Use only the slots listed for that scene type, fill every slot that is not optional, and stay under every character limit (it is checked, and over-long text is rejected, not cut).
+- On-screen text is a short label or punchline that adds to the voice, never a narration sentence. Sentence case, never ALL CAPS. Acronyms stay in Latin letters.
+- A highlight is words copied exactly from its headline, at most half of them.
+- Boards and points: 2 to 3 lines separated by \n, each a 2 to 6 word fragment, no full stops.
+- Step scenes use the tag "{step_word} 1", "{step_word} 2" ... Flow scenes in a row use exactly the same node labels and icons; set nodeActive to the step number ("1", "2" ...).
+- Image slots take one icon name from the icon list. Pose slots take one of the listed options; never the same pose three times in a row.
+- "pronunciations" lists acronyms and names with how the voice says them: RAG as "rag", AI as "A I".
+- Open with a specific hook: a surprising number, a contradiction or a personal stake. Use only numbers you are sure of.
+
+Scene types and their slots:
+{scene_types}

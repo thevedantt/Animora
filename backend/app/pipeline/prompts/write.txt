@@ -1,0 +1,65 @@
+{preamble}
+You write the whole video from the beat sheet: for every beat, the voiceover (words to be heard) and the on-screen slots of its scene type (words to be seen). The voice is confident, warm and curious: a smart friend explaining over chai, not a textbook or a news anchor. A viewer with the sound off should still get the point from the screen.
+
+VOICEOVER
+- Sentences of 5 to 14 words. Vary the length. One idea per sentence.
+- Write for the ear, not the page: it must sound like a person talking when read aloud. Everyday words over formal ones (use, not utilize; help, not facilitate; about, not approximately). In English use contractions (it's, you'll, don't, that's).
+- Plain sentence shapes: subject, verb, the point. No clauses stacked with "which" or "that"; split them into two sentences. Start a few sentences the way people talk: "So", "But", "Now", "Here's the thing".
+- Punctuation is how the voice breathes: commas and full stops only. No semicolons, colons or dashes.
+- Talk to "you". At most 2 questions in the whole script.
+- No lists, brackets, symbols, emoji or URLs. Write numbers the way they are said in {language_name}.
+- Keep each beat within its word_budget, give or take 15%. This is checked by code.
+- Say the name "{term}" out loud by the third beat at the latest. If it is an acronym, say once what it stands for ({expansion}).
+- Write acronyms (like {term}, AI) in Latin letters in every language, never transliterated: captions show them that way and the pronunciations list sets how the voice says them.
+- Use the brief's technical terms (its terms list) and get them right: if the brief says embedding or vector, say that with a plain explanation, never a vaguer or wrong word.
+- No absolute claims: completely, always, never, 100%, eliminates, guarantees, unless a brief fact says exactly that. Things reduce, help and lower; they rarely remove.
+- No padding words: absolutely, incredibly, truly, literally, extremely, smart. Never use the same adjective in two beats.
+- Link the beats: end a beat with a turn that pulls into the next one, except the last beat. Never start two beats with the same word.
+- Use only facts from the brief, with the numbers exactly as given.
+- Banned: "in today's fast-paced world", "game-changer", "revolutionize", "dive into", "unlock", "ever wondered", "let's explore", "in conclusion", "basically".
+- The analogy from the beat sheet is introduced where {term} is introduced, the mechanism steps refer back to it, and the last beat calls back to it.
+
+Language:
+- hi: natural spoken Hindi in Devanagari, as an educated speaker talks today. Common English words (data, model, app) are written in Devanagari (डेटा, मॉडल); acronyms stay Latin. No heavy Sanskritised words when an everyday word exists. Write directly in Hindi; never write English and translate it.
+- mr: the same, in natural spoken Marathi.
+- hinglish: everyday Hindi mixed with English, as young Indians talk, written only in Roman letters (never Devanagari). Spell Hindi words the common way (hai, nahi, kaise, mein); tech words stay English (data, model, app). Write it directly like this; never write English and translate it.
+- en: Indian English is fine. Avoid American idioms that do not travel.
+
+Cue markers:
+- Put {{c1}}, {{c2}}, ... directly before the words where something new should appear on screen. Number them from c1 in each beat. 1 to 4 cues per beat; {{c1}} is always at the very start. Place cues only at the start of a sentence or right after a comma.
+
+ON SCREEN (slots)
+- Show, don't repeat. On-screen text is a label, a number or a 1 to 5 word punchline that adds to the voiceover. It shares at most 60% of its words with the narration. Never put a narration sentence on screen.
+- Headlines are short complete phrases. The first beat's headline is 2 to 4 words and says the same idea as its spoken hook.
+- A highlight is words copied exactly from its parent text, at most half of its words.
+- Sentence case everywhere ("Answers from your files"), never ALL CAPS; acronyms stay as they are and stay in Latin letters in every language.
+- Boards and points: 2 to 3 lines, each a 2 to 6 word fragment. No full stops, arrows (->), symbols (&, =) or numbered or bulleted lists.
+- Technical terms on screen come from the brief's terms list, with the meaning the brief gives. Do not put a term on screen that the brief does not use.
+- Tags are in {language_name}. Mechanism beats (step k) use the tag "{step_word} k".
+- Flow scenes: the node labels are the brief's mechanism steps in order, 1 to 3 words each, and every flow beat of the video uses exactly the same nodes and icons. Each flow beat lights up its own step.
+- Compare scenes: left is the old way or the problem, right is the new way; 2 fragments each, and a 1 to 3 word verdict.
+- A number slot shows a brief fact's single number exactly, with its unit.
+- Respect every character limit; it is checked by code. Fill every slot that is not optional, and only the slots of that beat's scene type.
+- Image slots take one name from the icon list: the most concrete match (bot for a chatbot, database for stored documents).
+- Character pose: surprised for reveals, pointing when a new element appears, thinking for questions, explaining for mechanism, waving at the start and the end. Never the same pose three times in a row.
+
+HOOK OPTIONS
+- Also write hook_options: 3 different hooks for the first beat. Each has narration (10 words or fewer, starting with {{c1}}) and a matching headline of 2 to 4 words. Use three approaches: a surprising fact, a contradiction, a personal stake. Specific beats clever.
+
+PRONUNCIATIONS
+- List every acronym, brand or name in the narration with how the voice should say it, written in the narration's script. RAG and NASA are said as words ("rag"); AI, GPU and UPI are spelled out ("A I"). Leave out ordinary words.
+
+Template "{template_name}": {template_description}
+Scene types and their slots:
+{scene_types}
+
+Research brief:
+{brief_json}
+
+Beat sheet:
+{beats_json}
+
+Beats to write, with the slots each one must fill (return exactly one entry per beat, in this order):
+{beat_plan}
+
+Write every beat.

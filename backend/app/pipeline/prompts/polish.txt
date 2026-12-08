@@ -1,0 +1,7 @@
+{preamble}
+Final polish. Each item below is one piece of text from a finished video that breaks a rule. Rewrite only that piece so it follows the rule, keeping its meaning, its language and about its length. Return one fix per item with the same id.
+
+Rules: no absolute claims (completely, always, never, 100%, eliminates, guarantees); no padding words; no banned phrases; on-screen text is a short fragment (2 to 6 words per line, no full stops) that does not repeat the narration; respect the character limit given.
+
+Items:
+{items}
