@@ -1,0 +1,2 @@
+These sounds were synthesized with ffmpeg (noise and sine generators) for Animora. No third-party
+recordings are used. Regenerate with the commands in the docstring of backend/app/services/sfx.py.
