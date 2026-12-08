@@ -1,0 +1,14 @@
+# Keep images small and secrets out of them.
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/.env.*
+!**/.env.example
+backend/media
+frontend/.next
+renderer/.cache
+*.png
+project.txt
