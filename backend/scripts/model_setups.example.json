@@ -1,0 +1,12 @@
+{
+  "flash": {},
+  "strong-writer": {
+    "story": ["gemini-3.8-pro", "gemini-3.8-flash"],
+    "script": ["gemini-3.8-pro", "gemini-3.8-flash"],
+    "repair": ["gemini-3.8-pro", "gemini-3.8-flash"]
+  },
+  "lite-research": {
+    "research": ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
+    "director": ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+  }
+}
