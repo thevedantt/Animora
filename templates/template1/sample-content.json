@@ -1,0 +1,55 @@
+{
+  "templateId": "template1",
+  "title": "The ozone layer is healing",
+  "scenes": [
+    {
+      "type": "cover",
+      "duration": 4,
+      "narration": "The hole in the ozone layer is closing. Scientists now have a date.",
+      "slots": {
+        "headline": "Healing",
+        "visual": "earth atmosphere from space",
+        "caption": "UN scientists on the ozone layer: on track to recover",
+        "captionHighlight": "on track to recover"
+      }
+    },
+    {
+      "type": "point",
+      "duration": 5,
+      "narration": "In 1987, almost every country signed the Montreal Protocol, banning the chemicals that were eating the ozone layer.",
+      "slots": {
+        "tag": "What happened",
+        "headline": "The world banned the chemicals in 1987",
+        "body": "The Montreal Protocol phased out CFCs used in fridges and spray cans."
+      }
+    },
+    {
+      "type": "stat",
+      "duration": 4,
+      "narration": "Today, about ninety-nine percent of those banned substances have been phased out.",
+      "slots": {
+        "number": "99%",
+        "label": "of banned ozone-depleting substances phased out",
+        "source": "UN Scientific Assessment, 2023"
+      }
+    },
+    {
+      "type": "point",
+      "duration": 5,
+      "narration": "If current policies hold, the ozone layer over Antarctica should return to its 1980 state around 2066.",
+      "slots": {
+        "tag": "What comes next",
+        "headline": "Antarctica's ozone recovers by about 2066",
+        "body": "Most of the world gets there sooner, around 2040."
+      }
+    },
+    {
+      "type": "outro",
+      "duration": 3,
+      "narration": "Proof that global agreements can work.",
+      "slots": {
+        "headline": "Proof that a global deal can work"
+      }
+    }
+  ]
+}

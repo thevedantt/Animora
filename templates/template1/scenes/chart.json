@@ -1,0 +1,75 @@
+{
+  "type": "chart",
+  "purpose": "2 to 5 numbers from the brief compared as bars, or one value changing over time as a line. Only when the brief has 2 or more exact, sourced numbers with the same unit.",
+  "duration": {
+    "min": 5,
+    "max": 9
+  },
+  "layers": [
+    {
+      "kind": "image",
+      "src": "backgrounds/news.svg",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "An Animora story",
+      "style": "kicker",
+      "box": [
+        0,
+        96,
+        1080,
+        40
+      ]
+    },
+    {
+      "kind": "text",
+      "slot": "tag",
+      "style": "tag",
+      "box": [
+        190,
+        200,
+        700,
+        70
+      ],
+      "maxChars": 24,
+      "hint": "Short label, e.g. By the numbers",
+      "enter": "fade"
+    },
+    {
+      "kind": "text",
+      "slot": "headline",
+      "style": "title",
+      "box": [
+        60,
+        300,
+        960,
+        240
+      ],
+      "maxChars": 40,
+      "hint": "What the visual shows, 3 to 6 words",
+      "enter": "slide-up",
+      "delay": 0.1
+    },
+    {
+      "kind": "chart",
+      "slot": "bar",
+      "maxChars": 16,
+      "minNodes": 2,
+      "maxNodes": 5,
+      "hint": "Label of the bar or point: a name or a year (UPI, Cards, 2024)",
+      "style": "subhead",
+      "box": [
+        40,
+        580,
+        1000,
+        1180
+      ]
+    }
+  ]
+}

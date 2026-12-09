@@ -1,0 +1,75 @@
+{
+  "type": "timeline",
+  "purpose": "3 to 5 dated events in order, for a history or how something developed. Only with dates from the brief.",
+  "duration": {
+    "min": 5,
+    "max": 9
+  },
+  "layers": [
+    {
+      "kind": "image",
+      "src": "backgrounds/news.svg",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "An Animora story",
+      "style": "kicker",
+      "box": [
+        0,
+        96,
+        1080,
+        40
+      ]
+    },
+    {
+      "kind": "text",
+      "slot": "tag",
+      "style": "tag",
+      "box": [
+        190,
+        200,
+        700,
+        70
+      ],
+      "maxChars": 24,
+      "hint": "Short label, e.g. By the numbers",
+      "enter": "fade"
+    },
+    {
+      "kind": "text",
+      "slot": "headline",
+      "style": "title",
+      "box": [
+        60,
+        300,
+        960,
+        240
+      ],
+      "maxChars": 40,
+      "hint": "What the visual shows, 3 to 6 words",
+      "enter": "slide-up",
+      "delay": 0.1
+    },
+    {
+      "kind": "timeline",
+      "slot": "event",
+      "maxChars": 28,
+      "minNodes": 3,
+      "maxNodes": 5,
+      "hint": "What happened, 2 to 5 words (UPI launched)",
+      "style": "subhead",
+      "box": [
+        40,
+        580,
+        1000,
+        1180
+      ]
+    }
+  ]
+}

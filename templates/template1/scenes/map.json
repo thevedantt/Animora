@@ -1,0 +1,75 @@
+{
+  "type": "map",
+  "purpose": "Where something is or happens: 1 to 4 real places (Indian states and cities, or countries) pinned on a map.",
+  "duration": {
+    "min": 4,
+    "max": 8
+  },
+  "layers": [
+    {
+      "kind": "image",
+      "src": "backgrounds/news.svg",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ]
+    },
+    {
+      "kind": "text",
+      "text": "An Animora story",
+      "style": "kicker",
+      "box": [
+        0,
+        96,
+        1080,
+        40
+      ]
+    },
+    {
+      "kind": "text",
+      "slot": "tag",
+      "style": "tag",
+      "box": [
+        190,
+        200,
+        700,
+        70
+      ],
+      "maxChars": 24,
+      "hint": "Short label, e.g. By the numbers",
+      "enter": "fade"
+    },
+    {
+      "kind": "text",
+      "slot": "headline",
+      "style": "title",
+      "box": [
+        60,
+        300,
+        960,
+        240
+      ],
+      "maxChars": 40,
+      "hint": "What the visual shows, 3 to 6 words",
+      "enter": "slide-up",
+      "delay": 0.1
+    },
+    {
+      "kind": "map",
+      "slot": "place",
+      "maxChars": 28,
+      "minNodes": 1,
+      "maxNodes": 4,
+      "hint": "A real place name as on a map, in English: Kerala, Mumbai, Japan",
+      "style": "subhead",
+      "box": [
+        40,
+        580,
+        1000,
+        1180
+      ]
+    }
+  ]
+}

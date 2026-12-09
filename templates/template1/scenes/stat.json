@@ -1,0 +1,15 @@
+{
+  "type": "stat",
+  "purpose": "A single striking number. Only use when the story has a real figure.",
+  "duration": { "min": 2.5, "max": 5 },
+  "layers": [
+    { "kind": "image", "src": "backgrounds/stat.svg", "box": [0, 0, 1080, 1920] },
+    { "kind": "text", "text": "An Animora story", "style": "kicker", "box": [0, 96, 1080, 40] },
+    { "kind": "text", "slot": "number", "style": "number", "box": [80, 560, 920, 440],
+      "maxChars": 7, "hint": "The number with its unit. Example: 54%, $2.1B, 21", "enter": "pop" },
+    { "kind": "text", "slot": "label", "style": "subhead", "box": [90, 1180, 900, 320],
+      "maxChars": 70, "hint": "What the number means", "enter": "slide-up", "delay": 0.2 },
+    { "kind": "text", "slot": "source", "style": "small", "box": [90, 1720, 900, 50],
+      "maxChars": 50, "hint": "Where the figure comes from", "optional": true, "enter": "fade", "delay": 0.4 }
+  ]
+}

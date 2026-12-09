@@ -1,0 +1,16 @@
+{
+  "type": "point",
+  "purpose": "One fact or development per scene. Use for the body of the story.",
+  "duration": { "min": 3, "max": 7 },
+  "layers": [
+    { "kind": "image", "src": "backgrounds/news.svg", "box": [0, 0, 1080, 1920] },
+    { "kind": "text", "text": "An Animora story", "style": "kicker", "box": [0, 96, 1080, 40] },
+    { "kind": "image", "src": "components/globe.svg", "box": [200, 250, 680, 680], "enter": "zoom-in" },
+    { "kind": "text", "slot": "tag", "style": "tag", "box": [190, 990, 700, 70],
+      "maxChars": 26, "hint": "Short section label. Example: WHAT HAPPENED", "enter": "fade", "delay": 0.1 },
+    { "kind": "text", "slot": "headline", "style": "title", "box": [60, 1110, 960, 380],
+      "maxChars": 48, "hint": "The fact in one short sentence", "enter": "slide-up", "delay": 0.15 },
+    { "kind": "text", "slot": "body", "style": "body", "box": [100, 1520, 880, 270],
+      "maxChars": 120, "hint": "One supporting detail", "optional": true, "enter": "fade", "delay": 0.35 }
+  ]
+}

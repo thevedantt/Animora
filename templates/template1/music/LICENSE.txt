@@ -1,0 +1,1 @@
+bed.wav: original loop composed for Animora from synthesized sine tones (make_music.py, 2026-12-04). No third-party samples; owned by the project.
