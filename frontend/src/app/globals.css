@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "./animora.css";
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-brand-dark);
+  }
+}
+
+/* Next.js injects a dark-mode body style on error pages; pin the light theme over it. */
+body {
+  background-color: var(--color-paper) !important;
+  color: var(--color-ink) !important;
+}

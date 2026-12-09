@@ -1,0 +1,106 @@
+/* Animora design tokens (Tailwind v4): bg-brand, text-ink, border-line, animate-float-a ... */
+
+@theme {
+  /* reds */
+  --color-brand: #B3191F;
+  --color-brand-dark: #7A0C10;
+  --color-on-brand: #FFF7EE;
+  --color-on-brand-muted: #FBE3DD;
+
+  /* creams and blush */
+  --color-paper: #F7F1EA;      /* page background, inputs */
+  --color-header: #FBF7F1;
+  --color-card: #FFFBF6;
+  --color-line: #EADFD3;       /* card borders */
+  --color-line-strong: #E3CFC5;
+  --color-blush: #F3D9D2;
+  --color-blush-soft: #F3E3DC;
+  --color-blush-pale: #FBEDE8;
+  --color-chip: #FBF1EC;
+
+  /* text */
+  --color-ink: #2A0A0B;
+  --color-ink-soft: #3B1B1C;
+  --color-muted: #6E5250;
+  --color-muted-strong: #5E4341;
+
+  /* one font everywhere: Poppins, loaded by next/font in the root layout */
+  --font-body: var(--font-poppins), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-body);
+
+  --animate-spin-fast: turn 0.9s linear infinite;
+  --animate-spin-slow: turn 9s linear infinite;
+  --animate-spin-slower: turn 20s linear infinite;
+  --animate-pulse-slow: pulseSoft 2.4s ease-in-out infinite;
+  --animate-pulse-quick: pulseSoft 1.8s ease-in-out infinite;
+  --animate-float-a: floatA 6s ease-in-out infinite;
+  --animate-float-b: floatB 7s ease-in-out infinite;
+  --animate-pulse-soft: pulseSoft 2s ease-in-out infinite;
+  --animate-grow: grow 2.2s ease-in-out infinite;
+  --animate-grow-y: growY 1.8s ease-in-out infinite;
+  --animate-orbit: orbit 6s linear infinite;
+  --animate-orbit-2: orbit2 4s linear infinite;
+  --animate-slide: slide 1.8s ease-in-out infinite;
+  --animate-rise: rise 0.6s ease-out both;
+  --animate-blink: blink 1.2s ease-in-out infinite;
+  --animate-sheen: sheen 1.4s linear infinite;
+
+  @keyframes turn {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes floatA {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-14px) rotate(-3deg); }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translateY(0) rotate(7deg); }
+    50% { transform: translateY(12px) rotate(4deg); }
+  }
+  @keyframes pulseSoft {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.18); opacity: 0.75; }
+  }
+  @keyframes grow {
+    0%, 100% { height: 30%; }
+    50% { height: 90%; }
+  }
+  @keyframes growY {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes orbit {
+    from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+  }
+  @keyframes orbit2 {
+    from { transform: rotate(180deg) translateX(80px) rotate(-180deg); }
+    to { transform: rotate(540deg) translateX(80px) rotate(-540deg); }
+  }
+  @keyframes slide {
+    0% { transform: translateX(-140px); opacity: 0; }
+    20%, 80% { opacity: 1; }
+    100% { transform: translateX(140px); opacity: 0; }
+  }
+  @keyframes rise {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes blink {
+    50% { opacity: 0.25; }
+  }
+  @keyframes sheen {
+    from { background-position: -200px 0; }
+    to { background-position: 200px 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animora-root *,
+  .animora-root *::before,
+  .animora-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
