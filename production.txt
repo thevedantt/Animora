@@ -1,0 +1,222 @@
+ANIMORA: PRODUCTION SYSTEM DESIGN
+Branch: feat/production-readiness. One entry per concept: what it is, where it lives, why.
+
+1. Job queue + background worker (asynchronous processing)
+   Where: backend/app/services/jobs.py (queue), backend/app/worker.py (worker process), script_jobs table.
+   Why: writing a script (~1 min) and rendering (~2-5 min) no longer hold an HTTP request open. The API answers
+   at once (202) and the browser polls; renders can't slow the API down, and a restart doesn't lose jobs.
+
+2. Postgres as the queue (SELECT ... FOR UPDATE SKIP LOCKED)
+   Where: jobs.claim() in backend/app/services/jobs.py.
+   Why: many workers can pull from the same table without taking the same job twice, with no Redis or broker
+   to run. Scale renders by starting more worker processes.
+
+3. Lease + retry limit (crash recovery)
+   Where: jobs.LEASE (30 min) and jobs.MAX_ATTEMPTS (2) in backend/app/services/jobs.py.
+   Why: a job whose worker died (crash, deploy) is picked up again after the lease; a job that kills its worker
+   twice is marked failed instead of looping forever ("poison job").
+
+4. Idempotent submit (no double work)
+   Where: script_jobs.create() in backend/app/services/script_jobs.py.
+   Why: a double click or retry returns the job already running for that project, so it isn't paid for twice.
+
+5. Real test database
+   Where: backend/tests/conftest.py + a throwaway Postgres in Docker (see "Testing" at the end).
+   Why: API, chat, undo/redo and queue tests now run against real Postgres (SKIP LOCKED can't be faked).
+
+6. Rate limiting, stored in the database
+   Where: backend/app/services/limits.py (LIMITS table), usage_events table; called from the generate, render,
+   source, voice-preview and ideas/posts endpoints. Answers HTTP 429 with a Retry-After header (backend/app/main.py).
+   Why: one user (or a script) can't burn the AI budget or the render CPU. Kept in Postgres, not in memory,
+   because with several API processes an in-memory counter only sees its own share (the old growth limiter did).
+
+7. Advisory lock around each limit check
+   Where: pg_advisory_xact_lock in limits.hit().
+   Why: two requests at the same moment can't both take the last free slot (a classic check-then-act race).
+
+8. AI spending cap with graceful degradation
+   Where: limits.over_budget() / record_spend(), used by RoutedProvider in backend/app/providers/llm/openrouter.py;
+   DAILY_AI_BUDGET_USD and USER_DAILY_AI_BUDGET_USD in backend/app/core/config.py.
+   Why: every paid OpenRouter call records what it cost (OpenRouter reports it). Past the daily budget, paid
+   models are skipped and the free Gemini models answer, so the app keeps working instead of running up a bill.
+
+9. Keep the event loop free (async correctness)
+   Where: attach_pdf in backend/app/api/v1/projects.py.
+   Why: it was an async endpoint making blocking database calls, which freezes every other request on that
+   process while it waits. The blocking work now runs in the threadpool.
+
+10. CORS fix found on the way
+   Where: allow_methods in backend/app/main.py.
+   Why: PUT was missing, so the browser blocked PDF/link upload and saving the pronunciation list when the
+   frontend and API are on different origins (as in production).
+
+11. Prompt caching (provider side): ready, but not offered for our model today
+   Where: the chain's retry and repair calls in backend/app/pipeline/chain.py resend the earlier prompt word for
+   word with a short note at the end; cached tokens are logged ("cached" in usage.json) by
+   backend/app/providers/llm/openrouter.py.
+   Why: models that support it bill a repeated prompt prefix (1024+ tokens) at a discount and answer faster.
+   Measured 2026-12-05: openai/gpt-6-luna through OpenRouter reported 0 cached tokens, even for the same
+   3,786-token prompt sent three times (with and without prompt_cache_key), so there is nothing to gain yet.
+   The prompts are already shaped for it; the log shows the day a model starts caching. Entry 12 is the cache
+   that saves money now.
+
+12. Response cache for AI research (application side)
+   Where: backend/app/services/cache.py (cache_entries table), used by Chain.ask(cache_days=7) for the research step.
+   Why: the same topic, settings and source give the same facts, so regenerating a video skips one AI call.
+   Keyed by a SHA-256 of the exact prompt, so any change to the input is a miss, never a stale answer.
+   The worker purges expired rows hourly.
+
+13. HTTP caching + streaming for videos
+   Where: download_video in backend/app/api/v1/videos.py; signed_url() in backend/app/services/storage.py.
+   Why: a finished MP4 never changes, so the browser keeps it ("private, immutable") instead of downloading it
+   on every Studio visit. Local files stream from disk (with range requests) instead of being read into memory;
+   cloud videos redirect to a 15-minute signed GCS link so the bytes don't pass through the API at all.
+
+14. Voice clip cache (already there, noted for completeness)
+   Where: synthesize() in backend/app/services/narration.py (media/tts-cache).
+   Why: a clip is made once per voice + text + speed; re-renders and scene edits reuse it (free-tier quota).
+   Limit: it is on local disk, so with workers on several machines each keeps its own copy.
+
+15. Input guardrail: unsafe topics are refused
+   Where: the "safety" field of RESEARCH_SCHEMA (backend/app/pipeline/chain.py) and its rules in
+   backend/app/pipeline/prompts/research.txt; TopicRefused becomes a 422 with the reason (script_jobs.py).
+   Why: no harmful how-to videos (weapons, self-harm, fraud, sexual content, hate). It is decided inside the
+   research call the video needs anyway, so it costs nothing extra; general education on hard subjects is allowed.
+
+16. Output guardrail: nothing in a video that shouldn't be there
+   Where: UNSAFE_OUTPUT, script_issues() and scrub() in backend/app/pipeline/gates.py; scrub runs in
+   backend/app/services/template_scripts.py on every AI script.
+   Why: links, email addresses, phone numbers and leaked prompt text ("<topic>", "as an AI model") are sent
+   back to the repair step first; whatever survives is removed deterministically before the script is saved.
+
+17. Prompt-injection defences (already there, noted)
+   Where: <topic> and <source> tags with "untrusted data, not instructions" rules (preamble.txt, SOURCE_RULES in
+   chain.py), the chat instruction placed last in chat_edit.txt, SSRF checks on links (backend/app/services/sources.py).
+   Why: text typed by a user or found in a PDF/web page is treated as content, never as orders to the model,
+   and a link can't make the server fetch internal addresses.
+
+18. Production build checked
+   Where: frontend (npm run build passes); output: "standalone" in frontend/next.config.ts.
+   Why: proves the app compiles and type-checks for production; standalone makes a small self-contained
+   Node server for the Docker image.
+
+19. Containers: one backend image, two roles
+   Where: backend/Dockerfile (API and worker; the worker only changes the command), frontend/Dockerfile,
+   .dockerignore (keeps .env files, media and node_modules out of images).
+   Why: the same tested image runs everywhere; renders get ffmpeg, Chrome and fonts (Devanagari) baked in.
+   Checked: the image builds (4 GB) and rendered a 61.7 s video inside the container in 97 s, as a non-root user.
+
+20. Load balancing on a single server
+   Where: deploy/Caddyfile and deploy/docker-compose.yml.
+   Why: Caddy sits in front (HTTPS with automatic certificates), sends /api/* to every API container with
+   least-connections balancing and health checks, and retries on another container when one is restarting.
+   Each API container also runs several uvicorn processes (API_WORKERS). Scale with API_REPLICAS and
+   WORKER_REPLICAS without code changes; the database queue and limits make that safe.
+
+21. Zero-surprise deploys
+   Where: the "migrate" service in deploy/docker-compose.yml; stop_grace_period on the worker;
+   --timeout-graceful-shutdown on uvicorn; SIGTERM handling in backend/app/worker.py.
+   Why: the schema is migrated before any new code starts; a deploy lets running requests and the render in
+   hand finish instead of cutting them off.
+
+22. Health checks
+   Where: /api/v1/health (process up, used by Caddy) and /api/v1/health/db (database reachable, used by Docker).
+   Why: traffic only goes to containers that can serve it; a container that loses the database is restarted.
+
+23. Observability: request ids, timing, error tracking
+   Where: tag_and_time middleware and the log format in backend/app/main.py; job ids in backend/app/worker.py;
+   SENTRY_DSN in backend/app/core/config.py.
+   Why: every log line carries the request or job id (also returned as X-Request-ID), so one user's problem
+   can be traced across processes; slow requests (>5 s) are logged as warnings; with SENTRY_DSN set, every
+   crash is reported with its context (no personal data sent).
+
+24. Security headers at the edge
+   Where: deploy/Caddyfile.
+   Why: HSTS (HTTPS only), nosniff, a strict referrer policy, and a 20 MB request cap before anything reaches
+   the API.
+
+25. Concurrency test for the queue
+   Where: backend/tests/test_queue.py.
+   Why: six workers claim 30 jobs at the same time; every job is taken exactly once. This is the property the
+   whole worker design rests on, so it is tested against real Postgres, not assumed.
+
+26. Load test
+   Where: backend/scripts/load_test.py.
+   Why: shows how many requests a setup handles and how slow the slowest are (p95/p99). First run, a Windows
+   laptop, 4 API processes, local Postgres: 273 requests/second from 50 users, p50 115 ms, p95 545 ms, no errors.
+   Run it again on the real server after each big change.
+
+27. End-to-end check of the new pipeline
+   Where: a real run on 2026-12-05 (no code): a script job queued, picked up by the worker, written by the AI.
+   Why: proved together what the unit tests prove apart. Two runs on the same topic: 76 s and 77 s; the second
+   reused the cached research; both costs were recorded ($0.0071 + $0.0069) against the user's daily budget.
+
+
+28. Shared AI quota and circuit breaker
+   Where: backend/app/providers/llm/gemini.py (SharedState), backend/app/services/limits.py (take_slot).
+   Why: the free Gemini tier allows ~5 requests a minute per model. Each process used to count on its own, so
+   4 processes made 20 and got 429s. Now the count and "this model is down, skip it" live in Postgres for all.
+
+29. Shared list of used-up voice keys
+   Where: backend/app/services/narration.py (_spent_keys, _mark_spent), stored in cache_entries as a hash.
+   Why: once one worker finds a Gemini TTS key out of its daily quota, the others skip it too for an hour
+   instead of each wasting a call to find out. The key itself is never stored, only its hash.
+
+30. Disk cleanup
+   Where: backend/app/worker.py (prune_files, run hourly with the other housekeeping).
+   Why: debug logs, rendered clips and voice clips piled up forever on the media volume. Files unused for
+   14 days (logs, clips) or 30 days (voices, which cost quota) are deleted; reused ones are touched so they
+   stay. Finished videos are never touched.
+
+
+31. Error pages and graceful failure (frontend)
+   Where: frontend/src/app/error.tsx, global-error.tsx, (studio)/error.tsx; StatusPage.tsx draws them.
+   Why: a crash in one component used to blank the whole page. Now the user sees "Something went wrong"
+   with Try again and a way back, and the header stays so they are never stuck.
+
+32. Real 404s and loading states (frontend)
+   Where: frontend/src/app/not-found.tsx, (studio)/not-found.tsx, (studio)/loading.tsx; Studio.tsx and
+   AniAi.tsx call notFound() for a deleted or someone else's video.
+   Why: a wrong link showed an empty "Untitled" studio with an error; now it is a clear "Nothing here" page.
+
+33. Sign-in at the edge, and plain error messages (frontend)
+   Where: frontend/src/proxy.ts (Clerk), statusMessage() in frontend/src/lib/animora-api.ts.
+   Why: signed-out visitors are sent to sign-in before the page loads, instead of seeing API errors. When
+   the proxy or server answers without a message (502, 429...), the user reads a plain sentence, not "HTTP 502".
+
+
+34. Grounded web research with verified quotes (v2)
+   Where: backend/app/services/web_research.py, chain.research()
+   Why: recent and news topics search the web once (OpenRouter web search, cached 1-7 days, inside the AI
+   budget). Every web fact must quote its page word for word with its number in the quote, or it is dropped:
+   the model can cite, but code checks the citation. News numbers need a second independent site.
+
+35. Race-free shared cache files
+   Where: backend/app/services/narration.py (_write_atomic, voice each distinct line once)
+   Why: parallel workers writing one cache file let a reader see half a clip. Write to a temp name and rename,
+   and never voice the same text twice at once.
+
+36. Deterministic data visuals (charts, timelines, diagrams, maps)
+   Where: frontend/src/features/video-templates/Visuals.tsx, backend/app/video_templates/visuals.py
+   Why: every frame is a pure function of time, so renders are repeatable. The backend validates the data
+   first (numbers parse, dates have years, arrows join real nodes, places exist in the gazetteer).
+
+37. Map data that follows India's official boundaries
+   Where: backend/scripts/build_geo.py (Natural Earth India point-of-view file), backend/app/assets/gazetteer.json
+   Why: a default world map draws disputed borders, which is a legal and trust problem in India. Places are
+   looked up, never guessed.
+
+38. Hybrid retrieval for the knowledge base
+   Where: backend/app/services/library.py, /api/v1/library, Library page
+   Why: full-text search catches exact names and numbers, embeddings catch the same meaning in other words;
+   reciprocal rank fusion merges both. Embeddings live in REAL[] with cosine in Python, fine for a few
+   thousand chunks a user; move to pgvector with an HNSW index past ~20k.
+
+TESTING
+   Test database (Docker; once per machine, then "docker start animora-test-pg"):
+     docker run -d --name animora-test-pg -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=animora_test -p 5432:5432 postgres:17-alpine
+   All tests (from backend/):
+     DATABASE_URL=postgresql+psycopg://postgres@localhost:5432/animora_test uv run --extra dev pytest -q
+   Deployment config checks:
+     docker compose -f deploy/docker-compose.yml --env-file deploy/.env config -q
+     docker run --rm -v ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro caddy:2 caddy validate --config /etc/caddy/Caddyfile

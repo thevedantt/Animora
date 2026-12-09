@@ -1,0 +1,62 @@
+# Render blueprint: the API and the render worker, one Docker image (backend/Dockerfile), two commands.
+# The frontend is on Vercel and the database on Neon. Secrets are entered in the Render dashboard (sync: false).
+# Also add a Secret File named gcp.json (the Google service account key) to the "animora" environment group.
+services:
+  - type: web
+    name: animora-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/v1/health
+    preDeployCommand: alembic upgrade head # schema first, then the new code starts
+    envVars:
+      - fromGroup: animora
+      - key: API_WORKERS
+        value: "1" # one process fits 512 MB
+
+  - type: worker
+    name: animora-worker
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    dockerCommand: python -m app.worker
+    plan: standard # headless Chrome renders need about 2 GB; more CPUs render faster
+    envVars:
+      - fromGroup: animora
+
+envVarGroups:
+  - name: animora
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: GOOGLE_APPLICATION_CREDENTIALS
+        value: /etc/secrets/gcp.json
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: TTS_PROVIDER
+        value: gemini
+      - key: FRONTEND_ORIGIN # your Vercel URL, e.g. https://animora.vercel.app
+        sync: false
+      - key: DATABASE_URL # Neon connection string
+        sync: false
+      - key: CLERK_FRONTEND_API_URL
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY2
+        sync: false
+      - key: GEMINI_API_KEY3
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: STAGE_MODELS
+        sync: false
+      - key: MODEL_PRICES
+        sync: false
+      - key: GOOGLE_CLOUD_PROJECT
+        sync: false
+      - key: GCS_BUCKET # required on Render: the API and worker share no disk, videos go through the bucket
+        sync: false

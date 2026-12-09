@@ -1,0 +1,27 @@
+Title: How UPI moves your money in two seconds
+
+You scan a QR code, type a PIN, and the shopkeeper's phone beeps. But where did your money actually go?
+
+[explain]
+UPI stands for Unified Payments Interface. It was launched in 2016 by the National Payments Corporation of India, and it links your bank account straight to an app on your phone.
+
+[compare]
+Before UPI, sending money meant knowing an account number and an IFSC code. With UPI, you only need a simple address like name at bank, or a QR code.
+
+[flow]
+First, your app sends the payment request to your bank.
+
+[flow]
+Next, your bank checks your PIN and your balance, then passes the request through the NPCI switch.
+
+[flow]
+Then the NPCI switch finds the receiver's bank and asks it to credit the money.
+
+[flow]
+Finally, both banks confirm, and both phones show success, usually within a couple of seconds.
+
+[fact]
+Your PIN never leaves your phone in plain form. It is encrypted, so even the app maker cannot read it.
+
+[recap]
+So UPI is a fast lane between banks. Your app asks, your bank checks, NPCI routes, and the other bank pays out. Next time your phone beeps, you'll know the trip it just made.

@@ -1,0 +1,32 @@
+# Reverse proxy, HTTPS (automatic certificates) and load balancer in front of everything.
+{$DOMAIN:localhost} {
+	encode zstd gzip
+	request_body {
+		max_size 20MB # the largest upload is a 15 MB PDF
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# The API: spread over every running api container (docker compose --scale api=N).
+	handle /api/* {
+		reverse_proxy {
+			dynamic a {
+				name api
+				port 8000
+				refresh 5s
+			}
+			lb_policy least_conn # the container with the fewest requests in flight
+			lb_try_duration 5s # a container that is restarting: try another one
+			health_uri /api/v1/health
+			health_interval 10s
+		}
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+}
