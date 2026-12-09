@@ -1,0 +1,17 @@
+{
+  "type": "cover",
+  "purpose": "Opening hook. The one thing the viewer must know.",
+  "duration": { "min": 2.5, "max": 5 },
+  "layers": [
+    { "kind": "image", "src": "backgrounds/cover.svg", "box": [0, 0, 1080, 1920] },
+    { "kind": "text", "text": "An Animora story", "style": "kicker", "box": [0, 96, 1080, 40] },
+    { "kind": "text", "slot": "headline", "style": "headline", "box": [50, 190, 980, 560],
+      "maxChars": 22, "hint": "1 to 3 words, the hook. Example: 12 HOURS", "enter": "slide-up" },
+    { "kind": "image", "slot": "visual", "box": [190, 780, 700, 700],
+      "fallback": "components/globe.svg", "hint": "2 to 4 word image search keyword", "enter": "zoom-in", "delay": 0.2 },
+    { "kind": "text", "slot": "caption", "style": "caption", "box": [80, 1530, 920, 270],
+      "maxChars": 70, "hint": "One line of context under the picture",
+      "highlight": { "slot": "captionHighlight", "maxChars": 28, "hint": "Exact words from the caption to put in a box, often a quote" },
+      "enter": "fade", "delay": 0.4 }
+  ]
+}

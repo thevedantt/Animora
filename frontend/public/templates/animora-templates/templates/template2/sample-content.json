@@ -1,0 +1,64 @@
+{
+  "templateId": "template2",
+  "title": "How your phone knows where you are",
+  "scenes": [
+    {
+      "type": "intro",
+      "duration": 5,
+      "narration": "Your phone finds you anywhere on Earth. But it never sends a single signal to space.",
+      "slots": {
+        "tag": "Everyday science",
+        "headline": "Your phone finds you without talking to space",
+        "headlineHighlight": "without talking to space",
+        "visual": "gps satellite",
+        "pose": "surprised"
+      }
+    },
+    {
+      "type": "explain",
+      "duration": 6,
+      "narration": "About thirty GPS satellites circle the Earth. Each one keeps broadcasting the time and where it is.",
+      "slots": {
+        "tag": "Step 1",
+        "headline": "Satellites shout the time",
+        "headlineHighlight": "the time",
+        "board": "Each satellite sends:\n\u2022 the exact time\n\u2022 where it is",
+        "pose": "pointing"
+      }
+    },
+    {
+      "type": "explain",
+      "duration": 6,
+      "narration": "Your phone only listens. It compares how late each message arrives, and that gives the distance to each satellite.",
+      "slots": {
+        "tag": "Step 2",
+        "headline": "Your phone just listens",
+        "headlineHighlight": "just listens",
+        "board": "Delay = distance\nFour satellites = your spot",
+        "pose": "explaining"
+      }
+    },
+    {
+      "type": "fact",
+      "duration": 5,
+      "narration": "The timing is so precise that a millionth of a second off would put you about three hundred metres away.",
+      "slots": {
+        "tag": "By the numbers",
+        "number": "300 m",
+        "label": "off if the timing slips by one microsecond",
+        "pose": "surprised"
+      }
+    },
+    {
+      "type": "recap",
+      "duration": 4,
+      "narration": "So GPS is a one-way radio. Your phone does all the maths.",
+      "slots": {
+        "tag": "The takeaway",
+        "headline": "GPS is one-way. Your phone does the maths",
+        "headlineHighlight": "Your phone does the maths",
+        "pose": "waving"
+      }
+    }
+  ]
+}
