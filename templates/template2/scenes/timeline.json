@@ -1,0 +1,75 @@
+{
+  "type": "timeline",
+  "purpose": "3 to 5 dated events in order, for a history or how something developed. Only with dates from the brief.",
+  "duration": {
+    "min": 5,
+    "max": 9
+  },
+  "layers": [
+    {
+      "kind": "image",
+      "src": "backgrounds/room-plain.svg",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ]
+    },
+    {
+      "kind": "text",
+      "slot": "tag",
+      "style": "pill",
+      "box": [
+        140,
+        110,
+        800,
+        84
+      ],
+      "maxChars": 24,
+      "hint": "Short label, e.g. By the numbers",
+      "enter": "fade"
+    },
+    {
+      "kind": "text",
+      "slot": "headline",
+      "style": "headline",
+      "box": [
+        50,
+        210,
+        980,
+        250
+      ],
+      "maxChars": 36,
+      "hint": "What the visual shows, 3 to 6 words",
+      "enter": "slide-up",
+      "delay": 0.1
+    },
+    {
+      "kind": "timeline",
+      "slot": "event",
+      "maxChars": 28,
+      "minNodes": 3,
+      "maxNodes": 5,
+      "hint": "What happened, 2 to 5 words (UPI launched)",
+      "style": "nodeLabel",
+      "box": [
+        40,
+        500,
+        1000,
+        1180
+      ]
+    },
+    {
+      "kind": "caption",
+      "style": "caption",
+      "box": [
+        50,
+        1748,
+        980,
+        130
+      ],
+      "maxWords": 3
+    }
+  ]
+}

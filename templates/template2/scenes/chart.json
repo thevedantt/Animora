@@ -1,0 +1,75 @@
+{
+  "type": "chart",
+  "purpose": "2 to 5 numbers from the brief compared as bars, or one value changing over time as a line. Only when the brief has 2 or more exact, sourced numbers with the same unit.",
+  "duration": {
+    "min": 5,
+    "max": 9
+  },
+  "layers": [
+    {
+      "kind": "image",
+      "src": "backgrounds/room-plain.svg",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ]
+    },
+    {
+      "kind": "text",
+      "slot": "tag",
+      "style": "pill",
+      "box": [
+        140,
+        110,
+        800,
+        84
+      ],
+      "maxChars": 24,
+      "hint": "Short label, e.g. By the numbers",
+      "enter": "fade"
+    },
+    {
+      "kind": "text",
+      "slot": "headline",
+      "style": "headline",
+      "box": [
+        50,
+        210,
+        980,
+        250
+      ],
+      "maxChars": 36,
+      "hint": "What the visual shows, 3 to 6 words",
+      "enter": "slide-up",
+      "delay": 0.1
+    },
+    {
+      "kind": "chart",
+      "slot": "bar",
+      "maxChars": 16,
+      "minNodes": 2,
+      "maxNodes": 5,
+      "hint": "Label of the bar or point: a name or a year (UPI, Cards, 2024)",
+      "style": "label",
+      "box": [
+        40,
+        500,
+        1000,
+        1180
+      ]
+    },
+    {
+      "kind": "caption",
+      "style": "caption",
+      "box": [
+        50,
+        1748,
+        980,
+        130
+      ],
+      "maxWords": 3
+    }
+  ]
+}

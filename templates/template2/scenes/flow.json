@@ -1,0 +1,18 @@
+{
+  "type": "flow",
+  "purpose": "One step of a process, shown as a diagram of 3 to 4 icon nodes joined by arrows. Consecutive mechanism steps share one diagram; each scene lights up its own step and the camera moves to it.",
+  "duration": { "min": 4, "max": 8 },
+  "layers": [
+    { "kind": "image", "src": "backgrounds/room-plain.svg", "box": [0, 0, 1080, 1920] },
+    { "kind": "text", "slot": "tag", "style": "pill", "box": [140, 110, 800, 84], "maxChars": 24,
+      "hint": "Step label in the video's language. Example: Step 2", "enter": "fade" },
+    { "kind": "text", "slot": "headline", "style": "headline", "box": [50, 210, 980, 250], "maxChars": 36,
+      "hint": "What happens in this step, 2 to 5 words", "optional": true,
+      "highlight": { "slot": "headlineHighlight", "maxChars": 20, "style": "highlight", "hint": "1 or 2 key words of the headline" },
+      "enter": "slide-up", "delay": 0.1 },
+    { "kind": "flow", "slot": "node", "style": "nodeLabel", "box": [0, 560, 1080, 1100], "maxChars": 18,
+      "minNodes": 3, "maxNodes": 4,
+      "hint": "1 to 3 words naming what the node is (Your question, Vector search). The same nodes in every scene of the process." },
+    { "kind": "caption", "style": "caption", "box": [50, 1748, 980, 130], "maxWords": 3 }
+  ]
+}

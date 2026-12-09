@@ -1,0 +1,31 @@
+{
+  "type": "compare",
+  "purpose": "Two things side by side (before vs after, closed book vs open book) with a verdict. Use it where the main idea or analogy is introduced.",
+  "duration": { "min": 5, "max": 8 },
+  "layers": [
+    { "kind": "image", "src": "backgrounds/room-plain.svg", "box": [0, 0, 1080, 1920] },
+    { "kind": "text", "slot": "tag", "style": "pill", "box": [140, 110, 800, 84], "maxChars": 24,
+      "hint": "Short label. Example: The difference", "enter": "fade" },
+    { "kind": "text", "slot": "headline", "style": "headline", "box": [50, 210, 980, 250], "maxChars": 36,
+      "hint": "The contrast in 2 to 5 words", "optional": true,
+      "highlight": { "slot": "headlineHighlight", "maxChars": 20, "style": "highlight", "hint": "1 or 2 key words of the headline" },
+      "enter": "slide-up", "delay": 0.1 },
+    { "kind": "rect", "fill": "#FFFFFF", "box": [60, 520, 465, 880], "enter": "fade", "delay": 0.2 },
+    { "kind": "rect", "fill": "#FFF1B8", "box": [555, 520, 465, 880], "enter": "fade", "delay": 0.8 },
+    { "kind": "text", "slot": "leftTitle", "style": "panelTitle", "box": [80, 550, 425, 110], "maxChars": 16,
+      "hint": "Name of the first side, 1 to 3 words. Example: Closed book", "enter": "fade", "delay": 0.3 },
+    { "kind": "image", "slot": "leftIcon", "box": [162, 690, 260, 260], "fallback": "components/icons/book.svg",
+      "hint": "Icon for the first side", "enter": "zoom-in", "delay": 0.4 },
+    { "kind": "text", "slot": "leftPoints", "style": "panelBody", "box": [90, 990, 405, 380], "maxChars": 44,
+      "hint": "2 short fragments, one per line, no full stops. Example: Memory only\nGuesses gaps", "enter": "fade", "delay": 0.5 },
+    { "kind": "text", "slot": "rightTitle", "style": "panelTitle", "box": [575, 550, 425, 110], "maxChars": 16,
+      "hint": "Name of the second side. Example: Open book", "enter": "fade", "delay": 0.9 },
+    { "kind": "image", "slot": "rightIcon", "box": [657, 690, 260, 260], "fallback": "components/icons/book-open.svg",
+      "hint": "Icon for the second side", "enter": "zoom-in", "delay": 1.0 },
+    { "kind": "text", "slot": "rightPoints", "style": "panelBody", "box": [585, 990, 405, 380], "maxChars": 44,
+      "hint": "2 short fragments, one per line, no full stops. Example: Looks it up\nCites sources", "enter": "fade", "delay": 1.1 },
+    { "kind": "text", "slot": "verdict", "style": "stamp", "box": [190, 1450, 700, 140], "maxChars": 20,
+      "hint": "Verdict stamp, 1 to 3 words. Example: Open book wins", "enter": "pop", "delay": 1.6 },
+    { "kind": "caption", "style": "caption", "box": [50, 1748, 980, 130], "maxWords": 3 }
+  ]
+}

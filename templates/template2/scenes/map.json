@@ -1,0 +1,75 @@
+{
+  "type": "map",
+  "purpose": "Where something is or happens: 1 to 4 real places (Indian states and cities, or countries) pinned on a map.",
+  "duration": {
+    "min": 4,
+    "max": 8
+  },
+  "layers": [
+    {
+      "kind": "image",
+      "src": "backgrounds/room-plain.svg",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ]
+    },
+    {
+      "kind": "text",
+      "slot": "tag",
+      "style": "pill",
+      "box": [
+        140,
+        110,
+        800,
+        84
+      ],
+      "maxChars": 24,
+      "hint": "Short label, e.g. By the numbers",
+      "enter": "fade"
+    },
+    {
+      "kind": "text",
+      "slot": "headline",
+      "style": "headline",
+      "box": [
+        50,
+        210,
+        980,
+        250
+      ],
+      "maxChars": 36,
+      "hint": "What the visual shows, 3 to 6 words",
+      "enter": "slide-up",
+      "delay": 0.1
+    },
+    {
+      "kind": "map",
+      "slot": "place",
+      "maxChars": 28,
+      "minNodes": 1,
+      "maxNodes": 4,
+      "hint": "A real place name as on a map, in English: Kerala, Mumbai, Japan",
+      "style": "nodeLabel",
+      "box": [
+        40,
+        500,
+        1000,
+        1180
+      ]
+    },
+    {
+      "kind": "caption",
+      "style": "caption",
+      "box": [
+        50,
+        1748,
+        980,
+        130
+      ],
+      "maxWords": 3
+    }
+  ]
+}

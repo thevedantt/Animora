@@ -1,0 +1,144 @@
+{
+  "type": "fact",
+  "purpose": "One number that makes the idea concrete. Only with a real figure.",
+  "duration": {
+    "min": 3,
+    "max": 6
+  },
+  "layers": [
+    {
+      "kind": "image",
+      "src": "backgrounds/room.svg",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ]
+    },
+    {
+      "kind": "text",
+      "slot": "tag",
+      "style": "pill",
+      "box": [
+        140,
+        110,
+        800,
+        84
+      ],
+      "maxChars": 24,
+      "hint": "Short label. Example: BY THE NUMBERS",
+      "enter": "fade"
+    },
+    {
+      "kind": "text",
+      "slot": "headline",
+      "style": "headline",
+      "box": [
+        50,
+        210,
+        980,
+        250
+      ],
+      "maxChars": 44,
+      "hint": "The idea in one sentence, written for the screen",
+      "optional": true,
+      "highlight": {
+        "slot": "headlineHighlight",
+        "maxChars": 28,
+        "style": "highlight",
+        "hint": "The 2 to 4 most important words of the headline"
+      },
+      "enter": "slide-up",
+      "delay": 0.1
+    },
+    {
+      "kind": "image",
+      "src": "components/board.svg",
+      "box": [
+        80,
+        500,
+        920,
+        820
+      ],
+      "enter": "fade"
+    },
+    {
+      "kind": "text",
+      "slot": "number",
+      "style": "number",
+      "box": [
+        150,
+        570,
+        560,
+        300
+      ],
+      "maxChars": 7,
+      "hint": "The number with its unit. Example: 70%, 4.6B, 1987",
+      "enter": "pop",
+      "delay": 0.25
+    },
+    {
+      "kind": "text",
+      "slot": "label",
+      "style": "label",
+      "box": [
+        150,
+        880,
+        520,
+        250
+      ],
+      "maxChars": 60,
+      "hint": "What the number means",
+      "enter": "fade",
+      "delay": 0.4
+    },
+    {
+      "kind": "image",
+      "slot": "pose",
+      "box": [
+        680,
+        920,
+        380,
+        760
+      ],
+      "choices": {
+        "surprised": "components/character/surprised.svg",
+        "pointing": "components/character/pointing.svg",
+        "explaining": "components/character/explaining.svg",
+        "thinking": "components/character/thinking.svg",
+        "waving": "components/character/waving.svg"
+      },
+      "hint": "How the guide character reacts to this scene",
+      "enter": "slide-up",
+      "delay": 0.2
+    },
+    {
+      "kind": "text",
+      "slot": "source",
+      "style": "small",
+      "maxChars": 50,
+      "optional": true,
+      "enter": "fade",
+      "delay": 0.4,
+      "hint": "Where the figure comes from",
+      "box": [
+        100,
+        1335,
+        560,
+        50
+      ]
+    },
+    {
+      "kind": "caption",
+      "style": "caption",
+      "box": [
+        50,
+        1748,
+        980,
+        130
+      ],
+      "maxWords": 3
+    }
+  ]
+}

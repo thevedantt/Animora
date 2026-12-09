@@ -1,0 +1,75 @@
+{
+  "type": "diagram",
+  "purpose": "How 3 to 6 parts connect when it is not one straight line: a cycle, a hub, or branches. For a step-by-step process use the flow scene instead.",
+  "duration": {
+    "min": 5,
+    "max": 9
+  },
+  "layers": [
+    {
+      "kind": "image",
+      "src": "backgrounds/room-plain.svg",
+      "box": [
+        0,
+        0,
+        1080,
+        1920
+      ]
+    },
+    {
+      "kind": "text",
+      "slot": "tag",
+      "style": "pill",
+      "box": [
+        140,
+        110,
+        800,
+        84
+      ],
+      "maxChars": 24,
+      "hint": "Short label, e.g. By the numbers",
+      "enter": "fade"
+    },
+    {
+      "kind": "text",
+      "slot": "headline",
+      "style": "headline",
+      "box": [
+        50,
+        210,
+        980,
+        250
+      ],
+      "maxChars": 36,
+      "hint": "What the visual shows, 3 to 6 words",
+      "enter": "slide-up",
+      "delay": 0.1
+    },
+    {
+      "kind": "diagram",
+      "slot": "part",
+      "maxChars": 16,
+      "minNodes": 3,
+      "maxNodes": 6,
+      "hint": "1 to 3 words naming the part (Your bank, NPCI, Shop)",
+      "style": "nodeLabel",
+      "box": [
+        40,
+        500,
+        1000,
+        1180
+      ]
+    },
+    {
+      "kind": "caption",
+      "style": "caption",
+      "box": [
+        50,
+        1748,
+        980,
+        130
+      ],
+      "maxWords": 3
+    }
+  ]
+}
